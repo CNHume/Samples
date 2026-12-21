@@ -4,25 +4,23 @@
 //
 #pragma once
 
-#include <stdint.h>
+#include <cstdint>                      // for uint32_t
 #include <string>
-
-using namespace std;
 
 class Command {
 public:
   //
   // command line parameters to be parsed:
   //
-  string filename;
+  std::string filename;
   uint32_t display;
   bool test;
 
 protected:
   static const uint32_t displayDefault = 0;
 
-  static string arg_msg(const string& s, const string& name = "argument");
-  static uint32_t parse_uint32(const char* s, const string& name = "argument");
+  static std::string arg_msg(const std::string& s, const std::string& name = "argument");
+  static uint32_t parse_uint32(const char* s, const std::string& name = "argument");
 
 public:
   Command() :

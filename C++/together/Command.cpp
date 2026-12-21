@@ -4,7 +4,12 @@
 //
 #include "Command.h"
 
+#include <charconv>                     // for from_chars
+#include <cstdlib>                      // for EXIT_SUCCESS, exit
+#include <cstring>                      // for strlen
 #include <stdexcept>
+
+using namespace std;
 
 string Command::arg_msg(const string& s, const string& name) {
   auto msg = string("Invalid ");
@@ -15,11 +20,16 @@ string Command::arg_msg(const string& s, const string& name) {
 }
 
 uint32_t Command::parse_uint32(const char* s, const string& name) {
-  char* pEnd;
-  auto result = strtoul(s, &pEnd, 10);
-  if (errno != 0 || *pEnd != '\0')
+  //
+  // std::from_chars parses only digits: leading whitespace, a sign, and the
+  // empty string are all rejected, and overflow sets result_out_of_range.
+  //
+  uint32_t value = 0;
+  const auto last = s + strlen(s);
+  auto [ptr, ec] = from_chars(s, last, value);
+  if (ec != errc() || ptr != last)
     throw invalid_argument(arg_msg(s, name));
-  return result;
+  return value;
 }
 
 //
